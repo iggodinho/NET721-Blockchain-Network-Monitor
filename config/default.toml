@@ -1,0 +1,57 @@
+[agent]
+id = "agent-001"
+name = "Primary Threat Detector"
+
+[monitoring]
+window_size_seconds = 300
+failed_login_threshold = 5
+port_scan_threshold = 10
+connection_threshold = 20
+ddos_threshold = 50
+ddos_window_seconds = 60
+
+[storage]
+alerts_directory = "./alerts"
+
+[crypto]
+key_path = "./config/agent.key"
+
+[dedupe]
+window_seconds = 30
+
+[ledger]
+file_path = "./ledger_v1.jsonl"
+cursor_path = "./ledger_cursor.txt"
+shared_reports_path = "./shared_reports"
+sync_interval_seconds = 9
+confirmed_path = "./confirmed_alerts.json"
+cache_path = "./ledger_cache.json"
+consensus_k = 2
+consensus_window_seconds = 300
+last_sync_path = "./ledger_last_sync.txt"
+
+[simulation]
+sleep_ms_min = 150
+sleep_ms_max = 700
+background_flows_min = 1
+background_flows_max = 3
+prob_port_scan = 0.05
+prob_bruteforce = 0.07
+prob_ddos = 0.04
+
+[run]
+# 0 means run until Ctrl+C
+duration_seconds = 60
+
+[blockchain]
+chain_path = "./blockchain.json"
+difficulty = 4
+publish_enabled = true
+
+[responder]
+blocklist_path = "./blocklist.json"
+apply = false
+apply_command = ""  # optional command template, use {ip} placeholder
+
+[logging]
+audit_path = "./audit.log"

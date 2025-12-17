@@ -1,0 +1,17 @@
+/target
+/alerts/
+/.vscode
+/fuzz/artifacts/
+/fuzz/corpus/
+/fuzz/target/
+/audit.log
+blockchain.json
+ledger_v1.jsonl
+ledger_v1.jsonl.meta.json
+ledger_v1.jsonl.head.json
+ledger_cache.json
+ledger_cursor.txt
+ledger_last_sync.txt
+confirmed_alerts.json
+blocklist.json
+/shared_reports/

@@ -1,0 +1,34 @@
+[package]
+name = "threat_detector-fuzz"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+threat_detector = { path = ".." }
+chrono = "0.4"
+
+[build-dependencies]
+
+[[bin]]
+name = "threat_report_from_json"
+path = "fuzz_targets/threat_report_from_json.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "threat_report_verify"
+path = "fuzz_targets/threat_report_verify.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "network_monitor_process"
+path = "fuzz_targets/network_monitor_process.rs"
+test = false
+doc = false
